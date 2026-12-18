@@ -66,29 +66,28 @@ p.lead{font-size:clamp(17px,2.4vw,20px);color:var(--ink2)}
 .pricetag .cur{color:var(--gold-d);font-size:.5em}
 .price-sub{font-size:13px;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
 
-/* HERO */
-.hero{position:relative;background:var(--dark);color:#F3ECDD;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-30%;right:-10%;width:70%;height:120%;background:radial-gradient(ellipse at center,rgba(228,178,76,.14),transparent 62%);pointer-events:none}
-.toplogo{padding:20px 0 6px;text-align:center;position:relative;z-index:3}
-.toplogo img{height:34px;width:auto;margin:0 auto;opacity:.96}
-.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:30px 0 58px;position:relative;z-index:2}
-.hero .eyebrow{color:var(--gold)}
-.hero h1{margin:14px 0 0;max-width:16ch}
-.hero .sub{font-size:clamp(16px,2.2vw,18.5px);color:#C8BDA8;max-width:46ch;margin:18px 0 0}
-.hero .pricerow{display:flex;align-items:baseline;gap:14px;margin:26px 0 2px;flex-wrap:wrap}
-.hero .pricetag{font-size:clamp(42px,8vw,58px)}
+/* HERO full-bleed */
+.hero{position:relative;min-height:94vh;display:flex;flex-direction:column;background:var(--dark);color:#F3ECDD;overflow:hidden}
+.herobg{position:absolute;inset:0;z-index:0}
+.herobg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.heroveil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,7,.5) 0%,rgba(11,10,7,.12) 26%,rgba(11,10,7,.55) 60%,rgba(11,10,7,.96) 100%)}
+.toplogo{position:relative;z-index:3;padding:22px 0;text-align:center}
+.toplogo img{height:36px;width:auto;margin:0 auto;opacity:.97}
+.herocontent{position:relative;z-index:3;margin-top:auto;width:100%;padding-bottom:6.5vh}
+.hero .eyebrow{color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.hero h1{margin:14px 0 0;max-width:17ch;font-size:clamp(34px,6vw,58px);text-shadow:0 3px 26px rgba(0,0,0,.85)}
+.hero .sub{font-size:clamp(16px,2.2vw,19px);color:#ECE3D2;max-width:46ch;margin:18px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.hero .pricerow{display:flex;align-items:baseline;gap:14px;margin:24px 0 2px;flex-wrap:wrap}
+.hero .pricetag{font-size:clamp(42px,8vw,58px);text-shadow:0 3px 20px rgba(0,0,0,.7)}
 .hero .pricetag .cur{color:var(--gold)}
 .hero .pricetag .val{color:#fff}
-.hero .wasnote{color:#B4A88F;font-size:13.5px;line-height:1.3}
-.hero .wasnote b{color:#F3ECDD;font-weight:600}
+.hero .wasnote{color:#E0D5BE;font-size:13.5px;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.hero .wasnote b{color:#fff;font-weight:600}
 .hero .cta{margin-top:22px}
-.hero .ctanote{color:#9C9079;font-size:12.5px;margin-top:12px;letter-spacing:.03em}
-.heroportrait{position:relative}
-.heroportrait img{width:100%;border-radius:18px;border:1px solid rgba(228,178,76,.25);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.heroportrait .sig{position:absolute;left:16px;bottom:14px;right:16px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E9DFC9;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hero .ctanote{color:#D2C7AF;font-size:12.5px;margin-top:12px;letter-spacing:.03em;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 @media(max-width:760px){
-  .herogrid{grid-template-columns:1fr;gap:22px;padding:14px 0 46px}
-  .heroportrait{order:-1;max-width:300px;margin:0 auto}
+  .hero{min-height:92vh}
+  .herobg img{object-position:58% 38%}
   .hero h1{max-width:100%}
 }
 
@@ -206,25 +205,19 @@ footer a{color:var(--ink2)}
 
 <!-- HERO -->
 <header class="hero">
+  <div class="herobg"><picture><source srcset="../assets/img/caminho-chegada.webp" type="image/webp"><img src="../assets/img/caminho-chegada.jpg" alt="No alto do caminho, olhando a cidade ao amanhecer" width="1536" height="1024" fetchpriority="high"></picture></div>
+  <div class="heroveil"></div>
   <div class="toplogo"><picture><source srcset="../assets/img/logo-jcdias-creme.webp" type="image/webp"><img src="../assets/img/logo-jcdias-creme.png" alt="J. C. Dias" width="480" height="110"></picture></div>
-  <div class="wrap">
-    <div class="herogrid">
-      <div class="herocol">
-        <span class="eyebrow">A caminhada de 30 dias</span>
-        <h1>30 dias para sair da reação e <span style="color:var(--gold)">voltar ao comando da sua vida</span>.</h1>
-        <p class="sub">Uma lição por dia, na minha voz, liberada uma de cada vez. Em quatro semanas você enxerga sua realidade, reconstrói sua identidade, recupera a confiança e termina com um plano escrito por você. Oito minutos por dia, no seu ritmo.</p>
-        <div class="pricerow">
-          <div class="pricetag"><span class="cur">R$</span><span class="val">297</span></div>
-          <div class="wasnote"><b>Em até 12x no cartão</b><br>ou Pix à vista · acesso imediato</div>
-        </div>
-        <a href="https://pay.hotmart.com/R107531031F?checkoutMode=10" target="_blank" rel="noopener" class="cta block" data-cta>Quero começar a caminhada <small>Primeira lição liberada na hora</small></a>
-        <p class="ctanote">Garantia dos 7 primeiros dias · 12 meses de acesso.</p>
-      </div>
-      <div class="heroportrait">
-        <picture><source srcset="../assets/img/jc-terno.webp" type="image/webp"><img src="../assets/img/jc-terno.jpg" alt="J. C. Dias" width="810" height="1080" fetchpriority="high"></picture>
-        <div class="sig">J. C. Dias · autor e diretor executivo</div>
-      </div>
+  <div class="wrap herocontent">
+    <span class="eyebrow">A caminhada de 30 dias</span>
+    <h1>30 dias para sair da reação e <span style="color:var(--gold)">voltar ao comando da sua vida</span>.</h1>
+    <p class="sub">Uma lição por dia, na minha voz, liberada uma de cada vez. Em quatro semanas você enxerga sua realidade, reconstrói sua identidade, recupera a confiança e termina com um plano escrito por você. Oito minutos por dia.</p>
+    <div class="pricerow">
+      <div class="pricetag"><span class="cur">R$</span><span class="val">297</span></div>
+      <div class="wasnote"><b>Em até 12x no cartão</b><br>ou Pix à vista · acesso imediato</div>
     </div>
+    <a href="https://pay.hotmart.com/R107531031F?checkoutMode=10" target="_blank" rel="noopener" class="cta block" data-cta>Quero começar a caminhada <small>Primeira lição liberada na hora</small></a>
+    <p class="ctanote">Garantia dos 7 primeiros dias · 12 meses de acesso.</p>
   </div>
 </header>
 
